@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Jarasic 3.0</title>
+  </head>
+
+  <body>
+    <!-- BACKGROUND CROWD SOUND -->
+    <audio id="crowdSound" src="images/sounds/crowd.mp3" loop></audio>
+
+    <!-- VOLUME BUTTON -->
+    <button id="volumeButton" onclick="toggleSound()">🔇</button>
+
+    <!-- MODAL 3: SOUND PERMISSION -->
+    <div id="soundModal" class="modal3 center-content">
+      <div class="soundBox">
+        <h2>Enable Background Sound?</h2>
+
+        <p>Would you like to hear people screaming throughout this level?</p>
+
+        <button onclick="enableSound()">Yes</button>
+        <button onclick="disableSound()">No</button>
+      </div>
+    </div>
+
+    <!-- MAIN PAGE -->
+    <div class="top">
+      <div class="train p" onclick="showModal()"></div>
+
+      <div class="text">
+        <img id="t1" class="full" src="images/text/text1.png" />
+      </div>
+
+      <div id="i1" class="earth center-content"></div>
+
+      <div class="rock" id="n1">
+        <img id="r1" class="full" src="images/main page/rock.png" />
+      </div>
+    </div>
+
+    <!-- INVENTORY -->
+    <div class="bottom">
+      <div class="ebox"></div>
+
+      <div class="inventory">
+        <img class="full" src="images/main page/inven.png" />
+      </div>
+
+      <div class="ebox"></div>
+    </div>
+
+    <!-- MODAL 1: TRAIN -->
+    <div class="modal center-content" id="myModal">
+      <span class="close" onclick="hideModal()">&#8617;</span>
+
+      <div class="modal-body">
+        <div class="mod">
+          <img id="b" class="full" src="images/modal1/traindoor.png" />
+
+          <div class="panel" id="n2"></div>
+
+          <div class="text2">
+            <img id="t2" class="full" src="images/text/text4.png" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: CIRCUIT PUZZLE -->
+    <div class="modal2 center-content" id="myModal2">
+      <span class="close" onclick="hideModal2()">&#8617;</span>
+
+      <div class="modal-body">
+        <div class="mod">
+          <img id="circuit" class="full" src="images/modal2/circuit.png" />
+        </div>
+
+        <div class="text3">
+          <img id="t3" class="full" src="images/text/text6.png" />
+        </div>
+
+        <div class="text4">
+          <img id="t4" class="full" src="images/text/text7.png" />
+        </div>
+
+        <!-- COLUMN 1: STARTS SOLVED AND LOCKED -->
+
+        <div class="bwire">
+          <img
+            id="w1"
+            class="small p"
+            src="images/modal2/wires/bluewirem.png"
+            onclick="changeWire1()"
+          />
+        </div>
+
+        <div class="gwire">
+          <img
+            id="w2"
+            class="small p"
+            src="images/modal2/wires/greenwirem.png"
+            onclick="changeWire2()"
+          />
+        </div>
+
+        <div class="rwire">
+          <img
+            id="w3"
+            class="small p"
+            src="images/modal2/wires/redwirem.png"
+            onclick="changeWire3()"
+          />
+        </div>
+
+        <div class="blwire">
+          <img
+            id="w4"
+            class="small p"
+            src="images/modal2/wires/blackwirem.png"
+            onclick="changeWire4()"
+          />
+        </div>
+
+        <!-- COLUMN 2: PLAYER SOLVES -->
+
+        <div class="bwire2">
+          <img
+            id="w5"
+            class="small p"
+            src="images/modal2/wires/blackwire.png"
+            onclick="changeWire5()"
+          />
+        </div>
+
+        <div class="gwire2">
+          <img
+            id="w6"
+            class="small p"
+            src="images/modal2/wires/greenwire.png"
+            onclick="changeWire6()"
+          />
+        </div>
+
+        <div class="rwire2">
+          <img
+            id="w7"
+            class="small p"
+            src="images/modal2/wires/redwire.png"
+            onclick="changeWire7()"
+          />
+        </div>
+
+        <div class="blwire2">
+          <img
+            id="w8"
+            class="small p"
+            src="images/modal2/wires/bluewire.png"
+            onclick="changeWire8()"
+          />
+        </div>
+
+        <!-- COLUMN 3: PLAYER SOLVES -->
+
+        <div class="bwire3">
+          <img
+            id="w9"
+            class="small p"
+            src="images/modal2/wires/blackwirem.png"
+            onclick="changeWire9()"
+          />
+        </div>
+
+        <div class="gwire3">
+          <img
+            id="w10"
+            class="small p"
+            src="images/modal2/wires/bluewirem.png"
+            onclick="changeWire10()"
+          />
+        </div>
+
+        <div class="rwire3">
+          <img
+            id="w11"
+            class="small p"
+            src="images/modal2/wires/greenwirem.png"
+            onclick="changeWire11()"
+          />
+        </div>
+
+        <div class="blwire3">
+          <img
+            id="w12"
+            class="small p"
+            src="images/modal2/wires/redwirem.png"
+            onclick="changeWire12()"
+          />
+        </div>
+
+        <!-- COLUMN 4: STARTS SOLVED AND LOCKED -->
+
+        <div class="bwire4">
+          <img
+            id="w13"
+            class="small p"
+            src="images/modal2/wires/bluewire.png"
+            onclick="changeWire13()"
+          />
+        </div>
+
+        <div class="gwire4">
+          <img
+            id="w14"
+            class="small p"
+            src="images/modal2/wires/redwire.png"
+            onclick="changeWire14()"
+          />
+        </div>
+
+        <div class="rwire4">
+          <img
+            id="w15"
+            class="small p"
+            src="images/modal2/wires/greenwire.png"
+            onclick="changeWire15()"
+          />
+        </div>
+
+        <div class="blwire4">
+          <img
+            id="w16"
+            class="small p"
+            src="images/modal2/wires/blackwire.png"
+            onclick="changeWire16()"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+  </body>
+</html>
